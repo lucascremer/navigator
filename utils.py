@@ -82,7 +82,7 @@ def fill_string(string, length, fill_char=' ', alignment='left'):
         return f'{fill_char*left_fill}{string}{fill_char*right_fill}'
 
 
-def soft_recreate_folder(path, depth=0):
+def soft_recreate_folder(path, depth=0, clear_depth=0):
     posix_path = Path(path)
     home_path = Path(os.path.expanduser('~'))
     endangered_paths = [posix_path.parents[i] for i in range(depth+1)] + [posix_path] 
@@ -93,7 +93,7 @@ def soft_recreate_folder(path, depth=0):
             cur_path = posix_path
         else:
             cur_path = posix_path.parents[pos-1]
-        if os.path.exists(cur_path):
+        if os.path.exists(cur_path) and pos <= clear_depth:
             verified = input(f'Do you want to clear the folder {yellow(cur_path)}? [y/n]: ')
             if verified == 'y':
                 subprocess.run(f'rm -r {cur_path}', shell=True)
